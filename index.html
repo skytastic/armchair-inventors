@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armchair Inventors - File Directory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .file-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .file-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .file-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .file-card h2 {
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .file-card p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+        
+        .file-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .file-link {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            font-size: 0.9em;
+            transition: opacity 0.3s;
+        }
+        
+        .file-link:hover {
+            opacity: 0.8;
+        }
+        
+        .file-link.secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .icon {
+            font-size: 1.5em;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .highlight h3 {
+            margin-bottom: 10px;
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px 20px;
+            margin-top: 30px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .instructions h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+            color: #666;
+        }
+        
+        .instructions li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Armchair Inventors</h1>
+        <p>All files for the Open Source Innovation Platform</p>
+        
+        <div class="highlight">
+            <h3>⚡ Quick Start</h3>
+            <p>Open the main website file to see everything integrated, or explore individual files below.</p>
+        </div>
+        
+        <div class="file-grid">
+            
+            <!-- Main Website -->
+            <div class="file-card">
+                <h2><span class="icon">🌐</span> Complete Website</h2>
+                <p>The full Armchair Inventors platform with all content integrated, navigation, and styling. This is the main file to open!</p>
+                <div class="file-links">
+                    <a href="armchair_inventors_website.html" class="file-link">Open Website</a>
+                </div>
+            </div>
+            
+            <!-- Timestamp Tool -->
+            <div class="file-card">
+                <h2><span class="icon">⏰</span> Timestamp Tool</h2>
+                <p>Standalone tool to timestamp and protect your inventions. Generates SHA-256 hashes and creates certificates.</p>
+                <div class="file-links">
+                    <a href="timestamp_tool.html" class="file-link">Open Tool</a>
+                </div>
+            </div>
+            
+            <!-- Documentation Files -->
+            <div class="file-card">
+                <h2><span class="icon">📚</span> Documentation</h2>
+                <p>Markdown files with the complete system documentation, example project, and patent information.</p>
+                <div class="file-links">
+                    <a href="armchair_inventors_system.md" class="file-link secondary">System Docs</a>
+                    <a href="treehugger_drone_example.md" class="file-link secondary">Example Project</a>
+                    <a href="drone_scissor_saw_provisional_patent.md" class="file-link secondary">Patent Template</a>
+                    <a href="patent_drawings_and_filing_guide.md" class="file-link secondary">Patent Guide</a>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="instructions">
+            <h3>📖 How to Use These Files</h3>
+            <ol>
+                <li><strong>View the Website:</strong> Open "armchair_inventors_website.html" in your browser</li>
+                <li><strong>Use the Timestamp Tool:</strong> Open "timestamp_tool.html" to protect an idea</li>
+                <li><strong>Read Documentation:</strong> Open .md files in any text editor or markdown viewer</li>
+                <li><strong>Share:</strong> All files are self-contained and can be shared or hosted anywhere</li>
+                <li><strong>Customize:</strong> Feel free to edit any file to match your needs</li>
+            </ol>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+            <p style="color: #999; font-size: 0.9em;">
+                Created with ❤️ for innovators everywhere<br>
+                Free and Open Source • CC-BY-SA-4.0
+            </p>
+        </div>
+    </div>
+</body>
+</html>

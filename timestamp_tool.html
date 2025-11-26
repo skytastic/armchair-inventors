@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armchair Inventor's Free Timestamp Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .proof-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .proof-item strong {
+            color: #333;
+            display: inline-block;
+            width: 100px;
+        }
+        
+        .proof-item code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            word-break: break-all;
+        }
+        
+        .share-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .share-section h4 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+        
+        .share-btn:hover {
+            opacity: 0.8;
+        }
+        
+        .twitter { background: #1DA1F2; }
+        .github { background: #333; }
+        .email { background: #ea4335; }
+        
+        .certificate {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            background: white;
+        }
+        
+        .certificate h4 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        #downloadBtn {
+            margin-top: 10px;
+            background: #4CAF50;
+        }
+        
+        .tips {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border: 1px solid #ffc107;
+        }
+        
+        .tips h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .tips ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+        
+        .tips li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ Free Invention Timestamp</h1>
+            <p>Protect your idea in 30 seconds - No account needed!</p>
+        </div>
+        
+        <div class="content">
+            <form id="inventionForm">
+                <div class="form-group">
+                    <label for="inventorName">Your Name (or Pseudonym)</label>
+                    <input type="text" id="inventorName" placeholder="e.g., John Doe or CoolInventor123" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="inventionTitle">Invention Title</label>
+                    <input type="text" id="inventionTitle" placeholder="e.g., Self-Watering Plant Pot" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="inventionDescription">Describe Your Invention</label>
+                    <textarea id="inventionDescription" placeholder="Explain what problem it solves and how it works. Be as detailed as you want - more detail = better protection!" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="uniqueFeatures">What Makes It Unique? (Optional)</label>
+                    <textarea id="uniqueFeatures" placeholder="What's different from existing solutions?" rows="3"></textarea>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">
+                        🔒 Generate Timestamp Proof
+                    </button>
+                    <button type="button" id="clearBtn" class="btn-secondary">
+                        Clear Form
+                    </button>
+                </div>
+            </form>
+            
+            <div id="result" class="result">
+                <h3>✅ Your Invention is Timestamped!</h3>
+                
+                <div class="proof-item">
+                    <strong>Timestamp:</strong>
+                    <code id="timestamp"></code>
+                </div>
+                
+                <div class="proof-item">
+                    <strong>Hash ID:</strong>
+                    <code id="hash"></code>
+                </div>
+                
+                <div class="proof-item">
+                    <strong>Inventor:</strong>
+                    <code id="resultInventor"></code>
+                </div>
+                
+                <div class="proof-item">
+                    <strong>Invention:</strong>
+                    <code id="resultTitle"></code>
+                </div>
+                
+                <div class="certificate">
+                    <h4>📜 Invention Timestamp Certificate</h4>
+                    <div id="certificateContent"></div>
+                    <button id="downloadBtn" class="btn-primary" style="width: 100%;">
+                        📥 Download Certificate (PDF/Text)
+                    </button>
+                </div>
+                
+                <div class="share-section">
+                    <h4>🌍 Create Public Proof (Recommended)</h4>
+                    <p style="margin-bottom: 10px; color: #666;">Share on multiple platforms for strongest protection:</p>
+                    <div class="share-buttons">
+                        <a href="#" id="twitterShare" class="share-btn twitter" target="_blank">
+                            Share on Twitter/X
+                        </a>
+                        <a href="#" id="githubShare" class="share-btn github" target="_blank">
+                            Post to GitHub Gist
+                        </a>
+                        <a href="#" id="emailShare" class="share-btn email">
+                            Email to Yourself
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tips">
+                <h4>💡 Quick Tips:</h4>
+                <ul>
+                    <li><strong>Save Everything:</strong> Screenshot this page, download the certificate, and share publicly</li>
+                    <li><strong>Be Specific:</strong> The more detail you provide, the better your protection</li>
+                    <li><strong>Share Widely:</strong> Post to social media with #ArmchairInventor for community witness</li>
+                    <li><strong>Free Forever:</strong> This tool will always be free - bookmark it!</li>
+                    <li><strong>Legal Note:</strong> This creates prior art and evidence of invention date, but is not a patent</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Form handling
+        document.getElementById('inventionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const inventorName = document.getElementById('inventorName').value;
+            const inventionTitle = document.getElementById('inventionTitle').value;
+            const inventionDescription = document.getElementById('inventionDescription').value;
+            const uniqueFeatures = document.getElementById('uniqueFeatures').value;
+            
+            // Create timestamp
+            const now = new Date();
+            const timestamp = now.toISOString();
+            const readableTime = now.toLocaleString();
+            
+            // Create content for hashing
+            const content = `
+INVENTION DISCLOSURE
+====================
+Inventor: ${inventorName}
+Title: ${inventionTitle}
+Timestamp: ${timestamp}
+Description: ${inventionDescription}
+Unique Features: ${uniqueFeatures}
+====================
+            `.trim();
+            
+            // Generate SHA-256 hash
+            const encoder = new TextEncoder();
+            const data = encoder.encode(content);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            
+            // Display results
+            document.getElementById('timestamp').textContent = readableTime;
+            document.getElementById('hash').textContent = hashHex;
+            document.getElementById('resultInventor').textContent = inventorName;
+            document.getElementById('resultTitle').textContent = inventionTitle;
+            
+            // Generate certificate
+            const certificate = `
+ARMCHAIR INVENTOR'S TIMESTAMP CERTIFICATE
+==========================================
+
+This certifies that on ${readableTime}
+
+${inventorName}
+
+Disclosed an invention titled:
+"${inventionTitle}"
+
+Cryptographic Proof (SHA-256):
+${hashHex}
+
+Description:
+${inventionDescription}
+
+${uniqueFeatures ? `Unique Features:\n${uniqueFeatures}\n` : ''}
+
+This timestamp serves as evidence of the invention date.
+The hash above uniquely identifies this exact disclosure.
+
+To verify: 
+1. Save this certificate
+2. Share the hash publicly
+3. The timestamp proves you had this idea on this date
+
+Generated by: ArmchairInventors.org
+Free and Open Source Invention Protection
+==========================================
+            `.trim();
+            
+            document.getElementById('certificateContent').innerHTML = `<pre style="font-size: 12px; white-space: pre-wrap;">${certificate.substring(0, 200)}...</pre>`;
+            
+            // Set up share buttons
+            const tweetText = `I just timestamped my invention "${inventionTitle}"! 
+Hash: ${hashHex.substring(0, 16)}...
+Time: ${readableTime}
+#ArmchairInventor #OpenSourceInvention`;
+            
+            document.getElementById('twitterShare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+            
+            // GitHub Gist link (user needs to be logged in)
+            document.getElementById('githubShare').href = `https://gist.github.com/`;
+            document.getElementById('githubShare').onclick = function() {
+                alert('Copy your certificate text and paste it as a new Gist on GitHub for permanent storage!');
+            };
+            
+            // Email link
+            const emailSubject = `Invention Timestamp: ${inventionTitle}`;
+            const emailBody = certificate;
+            document.getElementById('emailShare').href = `mailto:?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+            
+            // Download button
+            document.getElementById('downloadBtn').onclick = function() {
+                const blob = new Blob([certificate], { type: 'text/plain' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `invention_certificate_${inventionTitle.replace(/\s+/g, '_')}_${Date.now()}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            };
+            
+            // Show result
+            document.getElementById('result').classList.add('show');
+            
+            // Scroll to result
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Clear button
+        document.getElementById('clearBtn').addEventListener('click', function() {
+            document.getElementById('inventionForm').reset();
+            document.getElementById('result').classList.remove('show');
+        });
+        
+        // Auto-save to localStorage
+        const inputs = ['inventorName', 'inventionTitle', 'inventionDescription', 'uniqueFeatures'];
+        inputs.forEach(id => {
+            const element = document.getElementById(id);
+            
+            // Load saved data
+            const saved = localStorage.getItem(id);
+            if (saved) element.value = saved;
+            
+            // Save on change
+            element.addEventListener('input', function() {
+                localStorage.setItem(id, this.value);
+            });
+        });
+    </script>
+</body>
+</html>
